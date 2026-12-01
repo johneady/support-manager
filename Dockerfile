@@ -44,11 +44,11 @@
 # ecosystem -- which reads FROM lines only -- tracks and bumps it.
 # It used to be `COPY --from=composer:2`: a floating tag that put whichever
 # 2.x was current on build day into the image, with no PR and no diff.
-FROM composer:2.11.0@sha256:278dfc7bd35169965d03f87194816f43bf4e6b6ea61707c2114e52ad12fe24ce AS composer
+FROM composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 AS composer
 
 # --- Stage 1: PHP dependencies ---------------------------------------------
 # php:8.5-cli-alpine @ PHP 8.5.12
-FROM php:8.5-cli-alpine@sha256:1ff5b45922ab30f418447c6089dbe2eba5f01e0b2742863d0327ac349305d70f AS vendor
+FROM php:8.5-cli-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db AS vendor
 
 # The extension set here must not drift BELOW the runtime stage's: composer
 # validates composer.lock's platform requirements against the extensions in
@@ -136,7 +136,7 @@ RUN npm run build
 # -- the "segfaults in production" risk the header warns about stops being
 # theoretical. FrankenPHP's own docs recommend the glibc images. The vendor and
 # assets stages only produce files, so they stay on Alpine.
-FROM dunglas/frankenphp:1.13-php8.5-trixie@sha256:667c5fffd348d9c3c260803d75956f1d9aace7e4b7331d8893de6f101d7e0e57 AS runtime
+FROM dunglas/frankenphp:1.14-php8.5-trixie@sha256:b8e0919047838ea32771ef573d74df9a9128de1e908a999366e26c11bc6e7ba4 AS runtime
 
 # Extensions this application actually requires:
 #   intl      — Laravel formatting, league/commonmark
